@@ -1,18 +1,18 @@
 <?php
 namespace Isekai\MindMap;
 
-use MediaWiki\EditPage\EditPage;
-use MediaWiki\Output\OutputPage;
+use MediaWiki\Hook\EditPage__showEditForm_initialHook;
+use MediaWiki\Hook\ParserFirstCallInitHook;
 use MediaWiki\Title\Title;
 
-class Hooks {
+class Hooks implements EditPage__showEditForm_initialHook, ParserFirstCallInitHook {
     public static function registrationCallback() {
 		require_once dirname(__DIR__) . '/defines.php';
     }
 
     /**
 	 * 设置默认的内容模型
-	 * @param Title $title the Title in question
+	 * @param \MediaWiki\Title\Title $title the Title in question
 	 * @param string &$model The model name
 	 * @return bool
 	 */
@@ -26,11 +26,12 @@ class Hooks {
 
 	/**
 	 * 显示思维导图编辑器
-	 * @param EditPage $editpage
-	 * @param OutputPage $output
-	 * @throws ErrorPageError
+	 * @param \MediaWiki\EditPage\EditPage $editpage
+	 * @param \MediaWiki\Output\OutputPage $output
+	 * @return void
+	 * @throws \ErrorPageError
 	 */
-	public static function onEditPageShowEditFormInitial(EditPage $editpage, OutputPage $output) {
+	public function onEditPage__showEditForm_initial( $editpage, $output ) {
 		$title = $editpage->getContextTitle();
 		$model = $editpage->contentModel;
 		$format = $editpage->contentFormat;
@@ -41,11 +42,11 @@ class Hooks {
 	}
 
 	/**
-     * @param \Parser $parser
+     * @param \MediaWiki\Parser\Parser $parser
      * @return bool
      * @throws \MWException
      */
-    public static function onParserSetup(&$parser) {
+    public function onParserFirstCallInit( $parser ) {
 		$parser->setHook('isekaimindmap', [MindMapTag::class, 'render']);
 		return true;
 	}

@@ -18,9 +18,14 @@
     "AutoloadNamespaces": {
         "Isekai\\MindMap\\": "includes/"
     },
+    "HookHandlers": {
+        "main": {
+            "class": "Isekai\\MindMap\\Hooks"
+        }
+    },
     "Hooks": {
-        "EditPage::showEditForm:initial": "Isekai\\MindMap\\Hooks::onEditPageShowEditFormInitial",
-        "ParserFirstCallInit": "Isekai\\MindMap\\Hooks::onParserSetup"
+        "EditPage::showEditForm:initial": "main",
+        "ParserFirstCallInit": "main"
     },
 	"ContentHandlers": {
 		"isekai-mindmap": "Isekai\\MindMap\\IsekaiMindMapContentHandler"
